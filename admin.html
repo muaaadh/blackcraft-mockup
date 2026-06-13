@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — Black Craft</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C7F24E'/%3E%3Cg fill='none' stroke='%230B0B0D' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='3.2'/%3E%3Ccircle cx='9' cy='23' r='3.2'/%3E%3Cline x1='26' y1='7' x2='11.5' y2='21.5'/%3E%3Cline x1='19' y1='19' x2='26' y2='25'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <div class="admin-login" id="adminLogin">
+    <form class="login-card" id="loginForm">
+      <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span><span class="brand-text">BLACK&nbsp;CRAFT<small>Admin</small></span></a>
+      <p class="l-tag">Sign in to the store admin portal</p>
+      <div class="login-demo">Demo access — credentials are pre-filled. Just press <b>Sign in</b>.</div>
+      <div class="field"><label>Email</label><input class="input" type="email" value="admin@blackcraft.mv"></div>
+      <div class="field"><label>Password</label><input class="input" type="password" value="craft1234"></div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit" style="margin-top:8px">Sign in</button>
+      <p class="login-back"><a href="index.html">← Back to the website</a></p>
+    </form>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div class="admin-app" id="adminApp">
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-side">
+      <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span><span class="brand-text">BLACK&nbsp;CRAFT<small>Admin</small></span></a>
+      <div class="side-note"><span class="d"></span><p><b>Mockup portal.</b> Sample data by Dheemi — actions here don't affect a real store.</p></div>
+      <div class="side-label">Manage</div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-foot">
+        <a class="side-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>View live site</span></a>
+        <button class="side-link" id="logoutBtn" style="width:100%;text-align:left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <header class="admin-top">
+        <button class="side-toggle" id="sideToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg></button>
+        <div><h1 id="topTitle">Dashboard</h1><div class="top-sub" id="topSub">Welcome back</div></div>
+        <div class="top-right">
+          <div class="admin-search hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="adminSearch" placeholder="Search…"></div>
+          <span class="admin-avatar">BC</span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="stat-grid" id="statGrid"></div>
+          <div class="dash-grid">
+            <div class="apanel">
+              <div class="ap-head"><div><h3>Revenue</h3><div class="ap-sub">Last 7 months</div></div><span class="tag">+18% YoY</span></div>
+              <div class="chart" id="chart"></div>
+            </div>
+            <div class="apanel">
+              <div class="ap-head"><div><h3>Top products</h3><div class="ap-sub">This month</div></div></div>
+              <div class="mini-list" id="topProducts"></div>
+            </div>
+          </div>
+          <div class="apanel" style="margin-top:16px">
+            <div class="ap-head"><div><h3>Recent orders</h3><div class="ap-sub">Latest activity across the store</div></div>
+              <button class="btn-mini ghost" data-go-orders>View all orders</button></div>
+            <div class="atable-wrap"><table class="atable"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ORDERS -->
+        <section class="view" id="view-orders">
+          <div class="apanel">
+            <div class="ap-head">
+              <div class="tabs" id="orderTabs"></div>
+              <div class="admin-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="orderSearch" placeholder="Search order # or customer…"></div>
+            </div>
+            <div style="padding:12px 20px;color:var(--faint);font-size:.82rem" id="ordersCount"></div>
+            <div class="atable-wrap"><table class="atable"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="view" id="view-products">
+          <div class="apanel">
+            <div class="ap-head"><div><h3>Catalogue</h3><div class="ap-sub" id="productsCount"></div></div>
+              <button class="btn-mini" id="addProduct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add product</button></div>
+            <div class="atable-wrap"><table class="atable"><thead><tr><th>Product</th><th>Category</th><th>Price range</th><th>Status</th><th></th></tr></thead><tbody id="productsBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="view" id="view-customers">
+          <div class="apanel">
+            <div class="ap-head"><div><h3>Customers</h3><div class="ap-sub" id="customersCount"></div></div></div>
+            <div class="atable-wrap"><table class="atable"><thead><tr><th>Customer</th><th>Company</th><th>Location</th><th>Orders</th><th>Lifetime spend</th></tr></thead><tbody id="customersBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <form class="set-card" id="settingsForm">
+              <h3>Store profile</h3><p class="sub">Shown to customers across the storefront.</p>
+              <div class="field" style="margin-bottom:14px"><label>Store name</label><input class="input" value="Black Craft Maldives"></div>
+              <div class="field" style="margin-bottom:14px"><label>Support email</label><input class="input" value="hello@blackcraft.mv"></div>
+              <div class="field" style="margin-bottom:14px"><label>Phone</label><input class="input" value="+960 330-7788"></div>
+              <div class="field" style="margin-bottom:18px"><label>Default turnaround</label><select class="input"><option>24 hours</option><option selected>48 hours</option><option>3–5 days</option></select></div>
+              <button class="btn-mini" type="submit">Save changes</button>
+            </form>
+            <div class="set-card">
+              <h3>Preferences</h3><p class="sub">Notifications &amp; automation.</p>
+              <div class="set-row"><div class="sr-l"><b>New order alerts</b><span>Email me when an order comes in</span></div><div class="toggle" data-on="true"></div></div>
+              <div class="set-row"><div class="sr-l"><b>Low-stock warnings</b><span>Flag materials running low</span></div><div class="toggle" data-on="true"></div></div>
+              <div class="set-row"><div class="sr-l"><b>Auto-send proofs</b><span>Email a proof on order placement</span></div><div class="toggle" data-on="false"></div></div>
+              <div class="set-row"><div class="sr-l"><b>Weekend production</b><span>Allow Friday/Saturday jobs</span></div><div class="toggle" data-on="false"></div></div>
+              <div class="set-row"><div class="sr-l"><b>Public storefront</b><span>Storefront is live and accepting orders</span></div><div class="toggle" data-on="true"></div></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- modal + toasts -->
+  <div class="modal" id="modalRoot"><div class="scrim" data-close></div><div id="modalDialog"></div></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script>
+    // small wiring that depends on rendered DOM
+    document.addEventListener("DOMContentLoaded", function () {
+      var addBtn = document.getElementById("addProduct");
+      if (addBtn) addBtn.addEventListener("click", function () { window.BC.toast ? window.BC.toast("Adding products is disabled in this mockup", true) : 0; });
+      var vAll = document.querySelector("[data-go-orders]");
+      if (vAll) vAll.addEventListener("click", function () { document.querySelector('.side-link[data-go="orders"]').click(); });
+    });
+  </script>
+</body>
+</html>
